@@ -9,6 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `skillgate --version` prints the version.
 - Tests for the plain-text, JSON and SARIF reports.
 
+### Fixed
+- The GitHub Action now uses the current `actions/setup-python`, so people who use it no longer run an outdated step.
+
 ## [0.1.0] - 2026-09-29
 
 First release. It checks an agent skill before you install it: what it can touch, what it says it does, and whether it changed since you approved it.
