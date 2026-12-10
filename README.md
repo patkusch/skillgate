@@ -59,7 +59,7 @@ Prose that only *mentions* a risky thing is scored one step lower than code that
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: patkusch/skillgate@v0.1.0
+- uses: patkusch/skillgate@v0.1.1
   with:
     path: skills        # folder with your skills
     fail-on: block      # or: review, never
