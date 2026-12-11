@@ -10,3 +10,8 @@ repository-code: "https://github.com/patkusch/skillgate"
 license: MIT
 version: 0.1.1
 date-released: 2026-12-10
+keywords:
+  - agent-skills
+  - claude-code
+  - mcp
+  - security
