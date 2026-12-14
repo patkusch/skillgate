@@ -94,6 +94,10 @@ def main(argv=None):
     v.add_argument("--lock", default=lock.DEFAULT)
 
     args = p.parse_args(argv)
+    if args.cmd == "approve" and args.path.startswith("https://"):
+        print("Approve the copy on your disk, because that is the one an agent will use. Download it first, then approve that folder.",
+              file=sys.stderr)
+        return 2
     results = _scan_all(args.path, getattr(args, 'ignore', IGNORE_FILE))
 
     if args.cmd == "scan":

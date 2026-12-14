@@ -4,12 +4,22 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from skillgate import lock
 from skillgate.cli import main
 from skillgate.scan import find_skills, scan_skill
 
 FIX = Path(__file__).parent.parent / "fixtures"
+
+
+class ApproveFromTheWeb(unittest.TestCase):
+    def test_a_web_address_is_refused_before_anything_is_downloaded(self):
+        with tempfile.TemporaryDirectory() as t, mock.patch("skillgate.cli.fetch_github") as fetch:
+            book = Path(t) / "l.json"
+            self.assertEqual(main(["approve", "https://github.com/a/b", "--lock", str(book)]), 2)
+            fetch.assert_not_called()
+            self.assertFalse(book.exists())
 
 
 class LockPaths(unittest.TestCase):

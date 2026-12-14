@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `Bash(*)` and `Bash(*:*)` allow any command, like plain `Bash`, and are now reported the same way.
 - A description written as `description: >` with the text below it no longer shows a stray `>`, and an empty one is noticed.
 - `verify` said "never approved" when the path was typed differently from when it was approved (`./skills/x`, a full path, or from another folder). The lock file now counts paths from where it is. Older lock files still work.
+- `approve` refuses a web address. It used to record a temporary folder that `verify` could never find again.
 
 ## [0.1.1](https://github.com/patkusch/skillgate/releases/tag/v0.1.1) - 2026-12-10
 
