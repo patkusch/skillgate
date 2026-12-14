@@ -106,6 +106,8 @@ def scan_skill(skill):
             with open(path, "rb") as f:
                 raw = f.read(MAX_BYTES)
         except OSError:
+            findings.append(_finding("unreadable-file", "medium", "obfuscation", rel, 0, "",
+                                     "This file could not be opened, so it was not checked."))
             continue
         kind = kind_of(path, raw[:2])
         if b"\x00" in raw[:4096] or kind == "other":

