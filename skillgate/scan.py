@@ -65,6 +65,15 @@ def unread_folders(skill):
     return sorted(out)
 
 
+def linked_folders(skill):
+    """Links to folders. Walking a skill does not go through them, so what they lead to is not read."""
+    out = []
+    for dirpath, dirs, _ in os.walk(skill):
+        out += [(Path(dirpath) / d).relative_to(skill).as_posix() for d in dirs if (Path(dirpath) / d).is_symlink() and d not in SKIP_DIRS]
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+    return sorted(out)
+
+
 def kind_of(path, head):
     ext = path.suffix.lower()
     if ext in CODE_EXT or head.startswith(b"#!"):
@@ -126,6 +135,11 @@ def scan_skill(skill):
     for rel in unread_folders(skill):
         findings.append(_finding("unread-folder", "medium", "obfuscation", rel, 0, "",
                                  "skillgate does not read this folder, so anything could be in it. Delete it, or read it yourself."))
+
+    for rel in linked_folders(skill):
+        files_hash[rel] = "link to " + os.readlink(skill / rel)
+        findings.append(_finding("linked-folder", "medium", "obfuscation", rel, 0, files_hash[rel],
+                                 "This is a link to a folder somewhere else, and what is in there was not checked."))
 
     caps = sorted({f["capability"] for f in findings if f["capability"] not in ("metadata",)})
     findings += declared_vs_actual(meta, findings)
