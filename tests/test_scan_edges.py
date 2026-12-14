@@ -139,6 +139,11 @@ class Scanning(Work):
         self.assertEqual([(f["rule"], f["file"]) for f in result["findings"]], [("unreadable-file", "run.sh")])
         self.assertEqual(result["verdict"], "review")
 
+    def test_bash_with_a_star_is_as_unlimited_as_plain_bash(self):
+        for tools, want in (("Bash", True), ("Bash(*)", True), ("Read, Bash(*:*)", True), ("Bash(git add:*)", False), ("Bash(npm:*)", False)):
+            found = scan.declared_vs_actual({"allowed-tools": tools}, [])
+            self.assertEqual("bash-unrestricted" in [f["rule"] for f in found], want, tools)
+
     def test_findings_come_worst_first_then_by_file_and_line(self):
         result = self.scan({"a.md": "x​\n", "b.bin": b"\x00"})
         order = ["high", "medium", "low"]

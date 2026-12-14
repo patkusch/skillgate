@@ -170,7 +170,7 @@ def declared_vs_actual(meta, findings):
         if "shell" in caps and not any(t.startswith("bash") for t in tools_l):
             out.append(_finding("shell-not-declared", "medium", "shell", "SKILL.md", 1, meta.get("allowed-tools", ""),
                                 "The code runs programs, but the skill doesn't list Bash among the tools it needs."))
-        if "bash" in tools_l:
+        if {"bash", "bash(*)", "bash(*:*)", "bash(:*)"} & set(tools_l):
             out.append(_finding("bash-unrestricted", "medium", "shell", "SKILL.md", 1, meta.get("allowed-tools", ""),
                                 "Asks for Bash with no limits, so it can run any command."))
     return out

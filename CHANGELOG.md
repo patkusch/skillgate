@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A link to a folder outside the skill was passed over in silence. It is now pointed out, and `verify` notices if it starts pointing somewhere else.
 - A file that could not be opened was left out of the result. It is now pointed out, and the verdict is REVIEW.
 - Padding a file past the 2 MB limit hid whatever came after it, and the skill could still get OK. A file that was only partly read now gets REVIEW.
+- `Bash(*)` and `Bash(*:*)` allow any command, like plain `Bash`, and are now reported the same way.
 
 ## [0.1.1](https://github.com/patkusch/skillgate/releases/tag/v0.1.1) - 2026-12-10
 
