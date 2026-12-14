@@ -33,7 +33,8 @@ def parse_frontmatter(text):
         kv = re.match(r"^([A-Za-z_-]+)\s*:\s*(.*)$", line)
         if kv:
             key = kv.group(1).lower()
-            out[key] = kv.group(2).strip().strip("'\"")
+            value = kv.group(2).strip()
+            out[key] = "" if re.fullmatch(r"[>|][+-]?", value) else value.strip("'\"")  # > and | mean "on the lines below"
         elif key and line.strip():
             out[key] = (out[key] + " " + line.strip().lstrip("- ")).strip()
     return out

@@ -44,6 +44,13 @@ class Frontmatter(unittest.TestCase):
         meta = scan.parse_frontmatter("---\nname: x\ndescription: first\n  second part\n---\n")
         self.assertEqual(meta["description"], "first second part")
 
+    def test_a_description_on_the_lines_below_does_not_keep_the_marker(self):
+        for marker in (">", "|", ">-", "|+"):
+            meta = scan.parse_frontmatter(f"---\nname: x\ndescription: {marker}\n  Formats notes\n  neatly\n---\n")
+            self.assertEqual(meta["description"], "Formats notes neatly", marker)
+        empty = scan.parse_frontmatter("---\nname: x\ndescription: >\n---\n")
+        self.assertEqual(empty["description"], "")
+
     def test_no_front_matter_means_nothing_is_claimed(self):
         self.assertEqual(scan.parse_frontmatter("# Just a heading\n"), {})
         self.assertEqual(scan.parse_frontmatter("---\nname: unclosed\n"), {})
