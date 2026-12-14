@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Padding a file past the 2 MB limit hid whatever came after it, and the skill could still get OK. A file that was only partly read now gets REVIEW.
 - `Bash(*)` and `Bash(*:*)` allow any command, like plain `Bash`, and are now reported the same way.
 - A description written as `description: >` with the text below it no longer shows a stray `>`, and an empty one is noticed.
+- `verify` said "never approved" when the path was typed differently from when it was approved (`./skills/x`, a full path, or from another folder). The lock file now counts paths from where it is. Older lock files still work.
 
 ## [0.1.1](https://github.com/patkusch/skillgate/releases/tag/v0.1.1) - 2026-12-10
 

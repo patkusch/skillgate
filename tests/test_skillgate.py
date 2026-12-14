@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -9,6 +10,23 @@ from skillgate.cli import main
 from skillgate.scan import find_skills, scan_skill
 
 FIX = Path(__file__).parent.parent / "fixtures"
+
+
+class LockPaths(unittest.TestCase):
+    def test_the_same_skill_is_found_by_full_or_short_path(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = os.path.realpath(t)
+            shutil.copytree(FIX / "clean", Path(t) / "skills/clean")
+            before = os.getcwd()
+            self.addCleanup(os.chdir, before)
+            os.chdir(t)
+            lock.approve(scan_skill("skills/clean"), "skillgate.lock.json")
+            self.assertEqual(list(lock.load("skillgate.lock.json")["skills"]), ["skills/clean"])
+            full = scan_skill(Path(t) / "skills/clean")
+            self.assertTrue(lock.is_clean(lock.compare(full, "skillgate.lock.json")))
+            os.chdir("skills")
+            self.assertTrue(lock.is_clean(lock.compare(scan_skill("clean"), "../skillgate.lock.json")))
+            os.chdir(before)
 
 
 class Scan(unittest.TestCase):
