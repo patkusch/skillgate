@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0](https://github.com/patkusch/skillgate/releases/tag/v0.2.0) - 2026-12-14
+
 ### Fixed
 - A skill could hide code in `node_modules`, `.venv` or `__pycache__` and still get OK, because skillgate skipped those folders without saying so. It now says which folders it did not read, and the verdict is REVIEW.
 - A link to a folder outside the skill was passed over in silence. It is now pointed out, and `verify` notices if it starts pointing somewhere else.
