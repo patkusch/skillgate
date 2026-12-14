@@ -82,6 +82,7 @@ mcp-builder  net-request  scripts/*   # it is meant to call APIs
 ## Honest limits
 
 - It reads text patterns. It can't prove a skill is safe, and a determined attacker can get past a pattern list. A clean result means "nothing obvious", not "safe".
+- It does not read inside `node_modules`, `.venv` or `__pycache__`, go through links to other folders, or read past the first 2 MB of a file. It says so when a skill has any of these, and the verdict is at least REVIEW.
 - It will flag legitimate skills that talk about dangerous things (a hook that blocks `mkfs` looks like one that runs it). That is why the verdict says REVIEW or DON'T INSTALL *yet*: a person makes the call, then `approve` records it.
 - Tested against the 20 skills in [anthropics/skills](https://github.com/anthropics/skills): 9 OK, 11 REVIEW, none blocked. The REVIEW ones are skills that really do use the internet or run programs, which is what REVIEW is for. Earlier versions wrongly blocked several by mistaking `re.compile(...)` for running code; there are tests so that doesn't come back.
 - Testing on 23 skills from the official plugin marketplace found one more false alarm: a safety hook that names dangerous commands in order to block them.
