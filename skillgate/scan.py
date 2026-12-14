@@ -56,6 +56,15 @@ def list_files(skill):
     return files
 
 
+def unread_folders(skill):
+    """Folders list_files leaves out. Git's own folder is not counted: it does not come with an installed skill."""
+    out = []
+    for dirpath, dirs, _ in os.walk(skill):
+        out += [(Path(dirpath) / d).relative_to(skill).as_posix() for d in dirs if d in SKIP_DIRS and d != ".git"]
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+    return sorted(out)
+
+
 def kind_of(path, head):
     ext = path.suffix.lower()
     if ext in CODE_EXT or head.startswith(b"#!"):
@@ -113,6 +122,10 @@ def scan_skill(skill):
                     if (kind == "text" or is_comment) and rule.capability in DOCS_DOWNGRADE:
                         sev = SEVERITIES[max(SEVERITIES.index(sev) - 1, 0)]
                     findings.append(_finding(rule.id, sev, rule.capability, rel, ln, line, rule.message))
+
+    for rel in unread_folders(skill):
+        findings.append(_finding("unread-folder", "medium", "obfuscation", rel, 0, "",
+                                 "skillgate does not read this folder, so anything could be in it. Delete it, or read it yourself."))
 
     caps = sorted({f["capability"] for f in findings if f["capability"] not in ("metadata",)})
     findings += declared_vs_actual(meta, findings)
