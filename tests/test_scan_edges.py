@@ -109,6 +109,7 @@ class Scanning(Work):
         big = ("x" * 99 + "\n") * (scan.MAX_BYTES // 100 + 50)
         result = self.scan({"big.txt": big})
         self.assertIn("too-big", self.rules(result))
+        self.assertEqual(result["verdict"], "review", "code after the part that was read would otherwise pass")
         self.assertEqual(len(result["files"]["big.txt"]), 64, "the whole file is still fingerprinted")
 
     def test_a_folder_that_is_not_read_is_never_passed_over_in_silence(self):

@@ -115,7 +115,7 @@ def scan_skill(skill):
                                      f"Contains a file that isn't readable text ({size} bytes), so it can't be checked."))
             continue
         if size > MAX_BYTES:
-            findings.append(_finding("too-big", "low", "obfuscation", rel, 0, "",
+            findings.append(_finding("too-big", "medium", "obfuscation", rel, 0, "",
                                      "File is too large to read in full; only the start was checked."))
         body = raw.decode("utf-8", errors="replace")
         for ln, line in enumerate(body.splitlines(), 1):
