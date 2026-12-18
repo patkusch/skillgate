@@ -187,5 +187,18 @@ class Declared(Work):
         self.assertNotIn("bash-unrestricted", self.rules(scan.scan_skill(self.dir)))
 
 
+class LinkedSkills(Work):
+    def test_a_skill_linked_into_the_folder_is_found_like_the_others(self):
+        make(self.dir / "elsewhere" / "linked", {"SKILL.md": GOOD})
+        make(self.dir / "skills" / "plain", {"SKILL.md": GOOD})
+        os.symlink(self.dir / "elsewhere" / "linked", self.dir / "skills" / "linked")
+        self.assertEqual([p.name for p in scan.find_skills(self.dir / "skills")], ["linked", "plain"])
+
+    def test_a_link_back_to_the_folder_does_not_loop(self):
+        make(self.dir / "skills" / "plain", {"SKILL.md": GOOD})
+        os.symlink(self.dir / "skills", self.dir / "skills" / "loop")
+        self.assertEqual([p.name for p in scan.find_skills(self.dir / "skills")], ["plain"])
+
+
 if __name__ == "__main__":
     unittest.main()

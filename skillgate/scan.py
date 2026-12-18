@@ -21,6 +21,8 @@ def find_skills(root):
         if "SKILL.md" in files:
             found.append(Path(dirpath))
             dirs[:] = []  # a skill's own subfolders aren't separate skills
+        # The walk does not go through links, but a skill is often linked into the skills folder.
+        found += [Path(dirpath) / d for d in dirs if (Path(dirpath) / d).is_symlink() and (Path(dirpath) / d / "SKILL.md").is_file()]
     return sorted(found)
 
 
