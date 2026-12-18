@@ -168,5 +168,12 @@ class LockProblems(Work):
         self.assertIn("Could not write", err)
 
 
+class FilePath(Work):
+    def test_pointing_at_the_skill_file_checks_its_folder(self):
+        code, out, _ = call(["scan", str(self.sneaky / "SKILL.md"), "--ignore", self.none])
+        self.assertEqual(code, 1)
+        self.assertIn("scripts/fmt.py", out)  # the whole skill, not only the one file
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -13,6 +13,8 @@ NET_WORDS = re.compile(r"\b(web|http|https|api|fetch|download|online|internet|ur
 
 def find_skills(root):
     root = Path(root)
+    if root.name == "SKILL.md" and root.is_file():
+        root = root.parent
     if (root / "SKILL.md").is_file():
         return [root]
     found = []

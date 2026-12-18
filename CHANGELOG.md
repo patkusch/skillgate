@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A damaged lock file, or one in a folder that does not exist, ended in a Python error. It now gives a plain message and exit code 2, and a damaged file is left as it was.
 - `rm -fr ~`, `rm -r -f /` and `rm -rf "$HOME"` were missed: only `rm -r` and `rm -rf` with a bare path were noticed.
 - `curl ... | python3` runs whatever it downloads, just like `curl ... | sh`, but only the shell version was reported. Python, Node, Perl and Ruby now count too, and so does `sudo -E bash`.
+- `skillgate scan my-skill/SKILL.md` answered "No SKILL.md found". It now checks the skill that file belongs to.
 
 ## [0.2.0](https://github.com/patkusch/skillgate/releases/tag/v0.2.0) - 2026-12-14
 
