@@ -165,7 +165,7 @@ def declared_vs_actual(meta, findings):
     out = []
     caps = {f["capability"] for f in findings}
     tools = re.split(r"[,\s]+", meta.get("allowed-tools", "")) if meta.get("allowed-tools") else []
-    tools_l = [t.lower() for t in tools if t]
+    tools_l = [t.strip("[]'\"").lower() for t in tools if t.strip("[]'\"")]  # [Bash, "Read"] is a list too
     if "network" in caps and not NET_WORDS.search(meta.get("description", "")):
         out.append(_finding("says-nothing-about-internet", "medium", "network", "SKILL.md", 1, meta.get("description", "")[:80],
                             "The code uses the internet, but the description never mentions it."))

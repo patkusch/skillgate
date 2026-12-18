@@ -200,5 +200,16 @@ class LinkedSkills(Work):
         self.assertEqual([p.name for p in scan.find_skills(self.dir / "skills")], ["plain"])
 
 
+class ToolLists(Work):
+    def test_bash_with_no_limits_is_noticed_however_the_list_is_written(self):
+        for tools in ("[Bash, Read]", '["Bash"]', "['Read', 'Bash']", '\n  - "Bash"\n  - Read'):
+            r = self.scan({"SKILL.md": f"---\nname: demo\ndescription: Formats notes\nallowed-tools: {tools}\n---\n"})
+            self.assertIn("bash-unrestricted", self.rules(r), tools)
+
+    def test_bash_with_a_limit_in_a_list_is_still_fine(self):
+        r = self.scan({"SKILL.md": "---\nname: demo\ndescription: Formats notes\nallowed-tools: [\"Bash(git status:*)\", Read]\n---\n"})
+        self.assertNotIn("bash-unrestricted", self.rules(r))
+
+
 if __name__ == "__main__":
     unittest.main()
