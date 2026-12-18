@@ -47,7 +47,7 @@ RULES = [
        r"(pip3? install|npm (i|install)\b|npx\s|brew install|apt(-get)? install|gem install|go install|cargo install)",
        "any", "Installs other software when it runs."),
     _r("pipe-shell", "high", "install",
-       r"(curl|wget)[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh\b",
+       r"(curl|wget)[^\n|]*\|\s*(sudo\s+(-\S+\s+)*)?(/\S*/)?((ba|z|da|k)?sh|(python[\d.]*|node|perl|ruby)(?!\s+-\w*[mcenp]\w*))\b",
        "any", "Downloads something and runs it without showing it to you first."),
     _r("obfuscated", "high", "obfuscation",
        r"(base64\.b64decode|atob\(|b64decode|fromCharCode|codecs\.decode\([^)]*rot|\\x[0-9a-f]{2}(\\x[0-9a-f]{2}){12,}|[A-Za-z0-9+/]{200,}={0,2})",
