@@ -233,5 +233,15 @@ class PipedDownloads(Work):
             self.assertNotIn("pipe-shell", self.rules(self.scan({"run.sh": cmd + "\n"})), cmd)
 
 
+class FileMarker(Work):
+    def test_a_byte_order_mark_at_the_start_is_not_hidden_text(self):
+        r = self.scan({"SKILL.md": "\ufeff" + GOOD})
+        self.assertEqual((r["skill"], r["verdict"], self.rules(r)), ("demo", "ok", []))
+
+    def test_the_same_character_anywhere_else_still_is(self):
+        self.assertIn("hidden-chars", self.rules(self.scan({"SKILL.md": GOOD + "a\ufeffb\n"})))
+        self.assertIn("hidden-chars", self.rules(self.scan({"SKILL.md": "\ufeff\ufeff" + GOOD})))
+
+
 if __name__ == "__main__":
     unittest.main()

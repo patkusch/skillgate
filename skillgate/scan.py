@@ -96,7 +96,7 @@ def _finding(rule_id, sev, cap, file, line, snippet, msg):
 def scan_skill(skill):
     skill = Path(skill)
     findings, files_hash = [], {}
-    text = (skill / "SKILL.md").read_text(errors="replace")
+    text = (skill / "SKILL.md").read_text(encoding="utf-8-sig", errors="replace")
     meta = parse_frontmatter(text)
 
     if not meta.get("name") or not meta.get("description"):
@@ -122,7 +122,7 @@ def scan_skill(skill):
         if size > MAX_BYTES:
             findings.append(_finding("too-big", "medium", "obfuscation", rel, 0, "",
                                      "File is too large to read in full; only the start was checked."))
-        body = raw.decode("utf-8", errors="replace")
+        body = raw.decode("utf-8-sig", errors="replace")  # Windows editors start a file with a marker; it hides nothing
         for ln, line in enumerate(body.splitlines(), 1):
             if INVISIBLE.search(line):
                 findings.append(_finding("hidden-chars", "high", "injection", rel, ln, repr(line[:80]),
