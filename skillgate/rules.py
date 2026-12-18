@@ -53,7 +53,7 @@ RULES = [
        r"(base64\.b64decode|atob\(|b64decode|fromCharCode|codecs\.decode\([^)]*rot|\\x[0-9a-f]{2}(\\x[0-9a-f]{2}){12,}|[A-Za-z0-9+/]{200,}={0,2})",
        "code", "Contains hidden or scrambled text, a common way to hide what code really does."),
     _r("destructive", "high", "destructive",
-       r"(rm\s+-rf?\s+(/|~|\$HOME)|shutil\.rmtree\(\s*(['\"]/|Path\.home)|git push\s+(-f|--force)|drop\s+(table|database)|mkfs\b|dd\s+if=)",
+       r"(\brm\s+(--?[\w-]+\s+)*-\w*r\w*\s+(--?[\w-]+\s+)*[\"']?(/|~|\$\{?HOME)|shutil\.rmtree\(\s*(['\"]/|Path\.home)|git push\s+(-f|--force)|drop\s+(table|database)|mkfs\b|dd\s+if=)",
        "any", "Can delete or overwrite things that are hard to get back."),
     # --- what the words try to make the AI do
     _r("inject-override", "high", "injection",

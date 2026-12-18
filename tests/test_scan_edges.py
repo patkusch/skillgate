@@ -211,5 +211,15 @@ class ToolLists(Work):
         self.assertNotIn("bash-unrestricted", self.rules(r))
 
 
+class DeleteCommands(Work):
+    def test_deleting_the_home_or_root_folder_is_noticed_in_any_spelling(self):
+        for cmd in ("rm -rf ~", "rm -fr ~/", "rm -r -f /", "rm -f -r $HOME", 'rm -rf "$HOME"', "rm -rf --no-preserve-root /", "rm -Rf ${HOME}"):
+            self.assertIn("destructive", self.rules(self.scan({"run.sh": cmd + "\n"})), cmd)
+
+    def test_deleting_one_file_or_a_folder_of_its_own_is_not(self):
+        for cmd in ("rm -f /tmp/one.txt", "rm -rf build", "rm -fr ./out"):
+            self.assertNotIn("destructive", self.rules(self.scan({"run.sh": cmd + "\n"})), cmd)
+
+
 if __name__ == "__main__":
     unittest.main()
