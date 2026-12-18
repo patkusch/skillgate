@@ -151,5 +151,22 @@ class Download(Work):
         self.assertIn("Could not download https://github.com/acme/missing: repository not found", err.getvalue())
 
 
+class LockProblems(Work):
+    def test_a_damaged_lock_file_is_a_plain_message(self):
+        for content in ("{bad", "[]", '{"version": 1}'):
+            Path(self.lock).write_text(content)
+            for cmd in ("scan", "verify", "approve"):
+                code, _, err = call([cmd, str(self.clean), "--lock", self.lock])
+                self.assertEqual(code, 2, (cmd, content))
+                self.assertIn("is not a skillgate lock file", err)
+            self.assertEqual(Path(self.lock).read_text(), content)  # left for you to look at
+
+    def test_a_lock_file_that_cannot_be_written_is_a_plain_message(self):
+        code, out, err = call(["approve", str(self.clean), "--lock", str(self.dir / "no" / "such" / "x.json")])
+        self.assertEqual(code, 2)
+        self.assertNotIn("Approved", out)
+        self.assertIn("Could not write", err)
+
+
 if __name__ == "__main__":
     unittest.main()

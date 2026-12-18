@@ -7,9 +7,21 @@ from pathlib import Path
 DEFAULT = "skillgate.lock.json"
 
 
+class LockError(Exception):
+    """The lock file cannot be used. Never treated as "nothing approved yet", which would hide a damaged file."""
+
+
 def load(path=DEFAULT):
     p = Path(path)
-    return json.loads(p.read_text()) if p.exists() else {"version": 1, "skills": {}}
+    if not p.exists():
+        return {"version": 1, "skills": {}}
+    try:
+        data = json.loads(p.read_text())
+    except (OSError, ValueError) as e:
+        raise LockError(f"{path} is not a skillgate lock file skillgate can read: {e}") from None
+    if not isinstance(data, dict) or not isinstance(data.get("skills"), dict):
+        raise LockError(f"{path} is not a skillgate lock file: it has no list of approved skills.")
+    return data
 
 
 def _key(skill, path):
@@ -29,7 +41,10 @@ def approve(result, path=DEFAULT):
         "capabilities": result["capabilities"],
         "files": result["files"],
     }
-    Path(path).write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+    try:
+        Path(path).write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+    except OSError as e:
+        raise LockError(f"Could not write {path}: {e.strerror}") from None
 
 
 def compare(result, path=DEFAULT):

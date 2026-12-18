@@ -72,6 +72,14 @@ def _worst(results):
 
 
 def main(argv=None):
+    try:
+        return _main(argv)
+    except lock.LockError as e:
+        print(e, file=sys.stderr)
+        return 2
+
+
+def _main(argv):
     p = argparse.ArgumentParser(prog="skillgate", description="Check an agent skill before you install it.")
     p.add_argument("--version", action="version", version=f"skillgate {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
