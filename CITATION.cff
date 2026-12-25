@@ -8,8 +8,8 @@ authors:
     given-names: "Patricia"
 repository-code: "https://github.com/patkusch/skillgate"
 license: MIT
-version: 0.2.0
-date-released: 2026-12-14
+version: 0.2.1
+date-released: 2026-12-25
 keywords:
   - agent-skills
   - claude-code

@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.1](https://github.com/patkusch/skillgate/releases/tag/v0.2.1) - 2026-12-25
+
 ### Fixed
 - A skill that was linked into a skills folder, rather than copied, was left out of `scan` and `verify` without a word. It is now checked like the others.
 - A skill asking for Bash with no limits was not reported when its tools were written as a list, such as `[Bash, Read]` or with quotes around each name.
